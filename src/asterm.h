@@ -65,6 +65,7 @@ typedef struct {
     int nsg, capsg;
     int cols;           /* allocated cells */
     uint8_t dirty;      /* shaping cache invalid */
+    uint32_t font_gen;  /* font_gen the cached glyphs were shaped with */
     uint8_t wrapped;    /* line continues on next */
 } Line;
 
@@ -128,6 +129,7 @@ typedef struct {
 } FontMetrics;
 extern FontMetrics fm;
 
+extern uint32_t font_gen; /* bumped when faces or size change; older shaped lines are stale */
 void font_init(float scale);
 void font_set_size(float pt, float scale);
 void font_shape_line(Line *l, int cols);

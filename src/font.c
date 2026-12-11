@@ -11,6 +11,7 @@
 #include <hb-ft.h>
 
 FontMetrics fm;
+uint32_t font_gen;
 
 typedef struct {
     FT_Face face;
@@ -169,6 +170,7 @@ static void compute_metrics(void) {
 void font_set_size(float pt, float scale) {
     cur_pt = pt;
     cur_scale = scale;
+    font_gen++; /* font_init comes through here too, after freeing every face */
     fm.px = pt * 96.0f / 72.0f * scale;
     compute_metrics();
     for (int i = 0; i < nfaces; i++) face_set_size(&faces[i]);
@@ -540,6 +542,7 @@ void font_shape_line(Line *l, int cols) {
     if (!buf) buf = hb_buffer_create();
     l->nsg = 0;
     l->dirty = 0;
+    l->font_gen = font_gen;
     cols = MIN(cols, l->cols);
     int x = 0;
     while (x < cols) {

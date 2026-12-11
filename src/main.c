@@ -686,7 +686,7 @@ static void draw_pane(Pane *p, bool focused) {
         int64_t row = base + y;
         Line *l = term_line_abs(t, row);
         if (!l) continue;
-        if (l->dirty) font_shape_line(l, t->cols);
+        if (l->dirty || l->font_gen != font_gen) font_shape_line(l, t->cols);
         int cols = MIN(t->cols, l->cols);
         float py = oy + y * fm.ch;
         /* backgrounds (merged runs) */
