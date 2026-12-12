@@ -1530,6 +1530,7 @@ int main(int argc, char **argv) {
         }
         if (A.quit) break;
         bool sync_hold = false;
+        tab = cur_tab(); /* the one fetched before poll may have been freed by a pane exiting */
         if (tab) {
             Pane *vis[256];
             int k = 0;
