@@ -384,7 +384,9 @@ static void frame_done(void *d, struct wl_callback *cb, uint32_t t) {
     (void)d; (void)t;
     wl_callback_destroy(cb);
     W.frame_cb = NULL;
-    app_dirty();
+    /* not app_dirty(): a frame callback means the compositor can take another
+       frame, not that anything changed. Marking dirty here re-rendered every
+       vblank forever; pending dirt survives until the next render anyway. */
 }
 static const struct wl_callback_listener frame_l = {frame_done};
 
