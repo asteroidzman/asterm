@@ -680,7 +680,7 @@ static void draw_pane(Pane *p, bool focused) {
     int cur_x = t->c.x, cur_y = t->c.y;
     Line *cl = t->scr[cur_y];
     bool cur_wide = cl->c[cur_x].attr & A_WIDE;
-    bool block_cursor = show_cursor && focused && A.focused && cstyle <= 2 && blink_a > 0.5f;
+    bool block_cursor = show_cursor && focused && A.focused && cstyle <= 2 && blink_on && blink_a > 0.5f;
 
     for (int y = 0; y < t->rows; y++) {
         int64_t row = base + y;
